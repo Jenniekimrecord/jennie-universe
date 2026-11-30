@@ -1,0 +1,288 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>JENNIE UNIVERSE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080808;--silver:#d8d8d8;--muted:#888}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:#eee;
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;overflow-x:hidden
+}
+#stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(1px 1px at 10% 20%,#fff 80%,transparent),
+ radial-gradient(1px 1px at 80% 30%,#aaa 80%,transparent),
+ radial-gradient(2px 2px at 40% 70%,#fff 80%,transparent),
+ radial-gradient(1px 1px at 65% 85%,#aaa 80%,transparent);
+ background-size:190px 190px;
+ opacity:.35;animation:drift 35s linear infinite
+}
+@keyframes drift{to{background-position:190px 190px}}
+header{
+ position:relative;z-index:2;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:24px 7%;
+ border-bottom:1px solid #222
+}
+.logo{letter-spacing:5px;font-size:15px;font-weight:bold}
+.menu{color:#aaa;font-size:12px;letter-spacing:2px}
+.hero{
+ min-height:650px;padding:100px 20px 90px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;position:relative
+}
+.orbit{
+ position:absolute;width:min(75vw,470px);
+ aspect-ratio:1;border:1px solid #292929;
+ border-radius:50%;box-shadow:0 0 80px #2222
+}
+.orbit:before{
+ content:"";position:absolute;inset:13%;
+ border:1px solid #252525;border-radius:50%
+}
+.eyebrow{
+ font-size:10px;letter-spacing:5px;
+ color:#aaa;margin-bottom:30px;z-index:1
+}
+h1{
+ font-size:clamp(42px,10vw,88px);
+ letter-spacing:8px;font-weight:300;
+ line-height:1.1;z-index:1;
+ background:linear-gradient(120deg,#fff,#777,#eee);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent
+}
+.subtitle{
+ color:#aaa;font-size:13px;letter-spacing:3px;
+ margin-top:24px;z-index:1
+}
+.intro{
+ color:#777;font-size:13px;line-height:1.9;
+ max-width:430px;margin:18px auto 30px;z-index:1
+}
+.primary{
+ border:1px solid #888;background:transparent;
+ color:white;padding:15px 27px;
+ letter-spacing:3px;font-size:10px;
+ cursor:pointer;z-index:1;transition:.3s
+}
+.primary:hover{background:#eee;color:#080808}
+.section{padding:65px 7%;position:relative;z-index:1}
+.section-title{
+ text-align:center;font-size:19px;
+ letter-spacing:5px;font-weight:400
+}
+.section-sub{
+ text-align:center;color:#777;font-size:10px;
+ letter-spacing:2px;margin:13px 0 35px
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;max-width:900px;margin:auto
+}
+.card{
+ min-height:165px;border:1px solid #292929;
+ background:linear-gradient(145deg,#171717,#090909);
+ padding:25px 18px;cursor:pointer;
+ display:flex;flex-direction:column;
+ justify-content:flex-end;transition:.3s
+}
+.card:hover{border-color:#aaa;transform:translateY(-4px)}
+.number{font-size:10px;color:#777;letter-spacing:3px}
+.card h3{font-size:16px;letter-spacing:3px;
+ font-weight:400;margin:14px 0 8px}
+.card p{font-size:11px;color:#888;line-height:1.6}
+.arrow{color:#aaa;margin-top:15px;font-size:12px}
+.about{
+ max-width:650px;margin:40px auto;
+ text-align:center;color:#999;
+ font-size:13px;line-height:2
+}
+footer{
+ text-align:center;padding:35px 15px;
+ border-top:1px solid #222;color:#666;
+ font-size:9px;letter-spacing:3px;line-height:2.2
+}
+#modal{
+ display:none;position:fixed;inset:0;
+ z-index:10;background:#000e;
+ align-items:center;justify-content:center;padding:20px
+}
+#modal.show{display:flex}
+.modal-box{
+ width:100%;max-width:500px;
+ background:#111;border:1px solid #555;
+ padding:30px;position:relative
+}
+.close{
+ position:absolute;right:18px;top:15px;
+ color:#aaa;background:none;border:0;
+ font-size:25px;cursor:pointer
+}
+.modal-box h2{font-weight:400;letter-spacing:3px;
+ font-size:22px;margin:25px 0 15px}
+.modal-box p{color:#aaa;font-size:13px;line-height:1.9}
+.save{
+ margin-top:25px;padding:12px 18px;
+ background:transparent;border:1px solid #777;
+ color:white;cursor:pointer;letter-spacing:2px;
+ font-size:10px
+}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .card{min-height:205px;padding:28px}
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+
+<header>
+ <div class="logo">JENNIE UNIVERSE</div>
+ <div class="menu">AN UNOFFICIAL FAN PROJECT</div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="orbit"></div>
+ <div class="eyebrow">A WORLD DEDICATED TO JENNIE</div>
+ <h1>JENNIE<br>UNIVERSE</h1>
+ <div class="subtitle">AN UNIVERSE OF HER OWN.</div>
+ <p class="intro">
+ A digital experience celebrating music, fashion,
+ art and the moments that define Jennie's journey.
+ </p>
+ <button class="primary"
+ onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">
+ ENTER HER UNIVERSE
+ </button>
+</section>
+
+<section class="section" id="explore">
+ <h2 class="section-title">EXPLORE THE UNIVERSE</h2>
+ <p class="section-sub">SIX WORLDS. ONE UNIVERSE.</p>
+
+ <div class="grid">
+  <article class="card" onclick="openWorld('identity')">
+   <span class="number">01 / IDENTITY</span>
+   <h3>HER IDENTITY</h3>
+   <p>Style, expression and individuality.</p>
+   <span class="arrow">DISCOVER ↗</span>
+  </article>
+
+  <article class="card" onclick="openWorld('music')">
+   <span class="number">02 / MUSIC</span>
+   <h3>HER MUSIC</h3>
+   <p>Albums, songs and musical journey.</p>
+   <span class="arrow">DISCOVER ↗</span>
+  </article>
+
+  <article class="card" onclick="openWorld('world')">
+   <span class="number">03 / FASHION</span>
+   <h3>HER WORLD</h3>
+   <p>Fashion, campaigns and editorials.</p>
+   <span class="arrow">DISCOVER ↗</span>
+  </article>
+
+  <article class="card" onclick="openWorld('moments')">
+   <span class="number">04 / MOMENTS</span>
+   <h3>HER MOMENTS</h3>
+   <p>Performances and unforgettable memories.</p>
+   <span class="arrow">DISCOVER ↗</span>
+  </article>
+
+  <article class="card" onclick="openWorld('legacy')">
+   <span class="number">05 / LEGACY</span>
+   <h3>HER LEGACY</h3>
+   <p>Records, milestones and achievements.</p>
+   <span class="arrow">DISCOVER ↗</span>
+  </article>
+
+  <article class="card" onclick="openWorld('collection')">
+   <span class="number">06 / COLLECTION</span>
+   <h3>YOUR UNIVERSE</h3>
+   <p>Save your favourite discoveries.</p>
+   <span class="arrow">DISCOVER ↗</span>
+  </article>
+ </div>
+</section>
+
+<section class="section">
+ <h2 class="section-title">BEYOND THE ORDINARY</h2>
+ <p class="about">
+ More than a collection of moments.
+ A space to explore the art, creativity,
+ influence and journey of Jennie.
+ </p>
+</section>
+</main>
+
+<footer>
+ JENNIE UNIVERSE<br>
+ AN INDEPENDENT FAN-MADE PROJECT<br>
+ NOT AFFILIATED WITH JENNIE OR HER MANAGEMENT
+</footer>
+
+<div id="modal" onclick="if(event.target===this)closeWorld()">
+ <div class="modal-box">
+  <button class="close" onclick="closeWorld()">×</button>
+  <h2 id="modalTitle">DISCOVER</h2>
+  <p id="modalText"></p>
+  <button class="save" id="saveButton" onclick="saveWorld()">
+   ☆ ADD TO MY COLLECTION
+  </button>
+ </div>
+</div>
+
+<script>
+const worlds={
+ identity:["HER IDENTITY","Explore Jennie's personal style, artistic expression and evolving identity."],
+ music:["HER MUSIC","Discover her solo discography, albums, singles and musical milestones."],
+ world:["HER WORLD","Explore fashion editorials, brand campaigns, magazine covers and style moments."],
+ moments:["HER MOMENTS","Revisit performances, interviews, appearances and memorable moments."],
+ legacy:["HER LEGACY","Discover career milestones, achievements and verified records."],
+ collection:["YOUR UNIVERSE","Your personal collection of favourite discoveries."]
+};
+
+let current="";
+function openWorld(id){
+ current=id;
+ document.getElementById("modalTitle").textContent=worlds[id][0];
+ document.getElementById("modalText").textContent=worlds[id][1];
+ document.getElementById("modal").classList.add("show");
+ updateSave();
+}
+function closeWorld(){
+ document.getElementById("modal").classList.remove("show");
+}
+function getSaved(){
+ try{return JSON.parse(localStorage.getItem("jennieFavorites")||"[]")}
+ catch(e){return []}
+}
+function updateSave(){
+ const saved=getSaved().includes(current);
+ document.getElementById("saveButton").textContent=
+ saved?"★ SAVED TO YOUR COLLECTION":"☆ ADD TO MY COLLECTION";
+}
+function saveWorld(){
+ let saved=getSaved();
+ if(saved.includes(current)){
+ saved=saved.filter(x=>x!==current);
+ }else{saved.push(current)}
+ localStorage.setItem("jennieFavorites",JSON.stringify(saved));
+ updateSave();
+}
+</script>
+</body>
+</html>
